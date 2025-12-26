@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUM - Suplementos Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0f1113;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent: #a8dadc; /* Azul plata */
+            --text-main: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at top right, #1a1c20, #0f1113);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding-bottom: 50px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .logo-placeholder {
+            font-size: 3rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: white;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        /* Estilo Glassmorphism para las tarjetas */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            margin: 15px 0;
+            font-size: 1.4rem;
+        }
+
+        .price {
+            color: #ffffff;
+            font-size: 1.6rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+        }
+
+        .btn-contact {
+            background: transparent;
+            color: white;
+            border: 1px solid var(--accent);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-contact:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* Botón WhatsApp Estilo Imagen */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        @font-face {
+            font-family: 'Inter';
+            src: url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap');
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-placeholder">NEXUM</div>
+    <p style="color: gray;">PREMIUM PERFORMANCE SUPPLEMENTS</p>
+</header>
+
+<div class="container" id="stock-list">
+    </div>
+
+<a href="https://wa.me/573204452645?text=Hola%20NEXUM,%20quiero%20consultar%20el%20stock%20actual." class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp" style="font-size: 1.5rem;"></i> CONTACTAR VENTAS
+</a>
+
+<script>
+    const numero = "573204452645";
+    const productos = [
+        {nombre: "ISO WHEY PRO", precio: "$165.000", icono: "fa-vial-protein"},
+        {nombre: "CREATINE PURE", precio: "$95.000", icono: "fa-bolt"},
+        {nombre: "PRE-WORKOUT X", precio: "$120.000", icono: "fa-fire-alt"},
+        {nombre: "BCAA 2:1:1", precio: "$78.000", icono: "fa-dna"},
+        {nombre: "TESTO BOOSTER", precio: "$135.000", icono: "fa-dumbbell"},
+        {nombre: "BURNER ELITE", precio: "$110.000", icono: "fa-droplet"},
+        {nombre: "ZMA RECOVERY", precio: "$65.000", icono: "fa-moon"},
+        {nombre: "OMEGA PLATINUM", precio: "$55.000", icono: "fa-fish"},
+        {nombre: "MULTI-VIT COMPLEX", precio: "$45.000", icono: "fa-capsules"},
+        {nombre: "GLUTAMINE REPAIR", precio: "$85.000", icono: "fa-shield-heart"}
+    ];
+
+    const container = document.getElementById('stock-list');
+
+    productos.forEach(p => {
+        const link = `https://wa.me/${numero}?text=Hola%20NEXUM,%20me%20interesa%20el%20producto:%20${encodeURIComponent(p.nombre)}`;
+        container.innerHTML += `
+            <div class="card">
+                <i class="fas ${p.icono}"></i>
+                <h3>${p.nombre}</h3>
+                <p class="price">${p.precio}</p>
+                <a href="${link}" class="btn-contact" target="_blank">Consultar</a>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
